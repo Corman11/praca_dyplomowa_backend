@@ -12,6 +12,7 @@ import lombok.Setter;
 @AllArgsConstructor
 public class Request_User_meetingDTO {
 
+    Long id;
     String name;
     String email;
 }

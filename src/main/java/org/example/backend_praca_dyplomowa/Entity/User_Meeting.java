@@ -19,6 +19,6 @@ public class User_Meeting {
 
     private Long meetingId;
 
-    private String status; // e.g., "participant", "organizer", etc.
+    private User_Invitation_Status status; //
 
 }

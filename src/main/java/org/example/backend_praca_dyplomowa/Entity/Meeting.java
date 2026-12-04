@@ -3,7 +3,9 @@ package org.example.backend_praca_dyplomowa.Entity;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+import org.example.backend_praca_dyplomowa.DTO.Request_User_meetingDTO;
 
+import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.List;
 
@@ -18,10 +20,21 @@ public class Meeting {
 
     private String name;
     private int likes;
-    private Date dateTime;
+    private LocalDateTime dateTime;
 
-    @OneToMany
-    private List<User> participants;
+    @OneToMany(
+            mappedBy = "meeting",
+            cascade = CascadeType.ALL
+    )
+    private List<MeetingParticipant> participants;
+
+
+    @ManyToOne
+    @JoinColumn(name = "track_id")
+    private Track track;
+    //private List<User> participants;
+
+
 
     // Getters and setters
 }

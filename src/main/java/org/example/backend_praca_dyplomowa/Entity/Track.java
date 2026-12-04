@@ -1,14 +1,21 @@
 package org.example.backend_praca_dyplomowa.Entity;
 
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 import org.springframework.beans.factory.annotation.Value;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
+@Setter
+@Getter
+@NoArgsConstructor
+@AllArgsConstructor
 @Entity
 public class Track {
 
@@ -17,14 +24,33 @@ public class Track {
     private Long id;
 
     private String name;
-    private int likes;
 
+    private String creatorNickname;
 
-    private float rating;
+    private String description;
 
-    private LocalDateTime meeting_time;
+    private float rating = 0;
+
+    private LocalDateTime creation_date = LocalDateTime.now();
 
     private String track_type;
 
+    private int likes = 0;
+
+    @OneToMany(
+            mappedBy = "track",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
+    )
+    private List<TrackImage> images = new ArrayList<>();
+
+
+    @OneToMany(mappedBy = "track")
+    private List<Meeting> meetings = new ArrayList<>();
     // Getters and setters
+
+    @Lob
+    @Column(columnDefinition = "TEXT")
+    private String coordinatesRoute;
+
 }
