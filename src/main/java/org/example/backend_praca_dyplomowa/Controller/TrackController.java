@@ -6,9 +6,16 @@ import org.example.backend_praca_dyplomowa.DTO.CreateMeetingDTO;
 import org.example.backend_praca_dyplomowa.DTO.GetTrackDTO;
 import org.example.backend_praca_dyplomowa.DTO.TrackDataDTO;
 import org.example.backend_praca_dyplomowa.Services.TrackService;
+import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
+
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+import org.springframework.validation.annotation.Validated;
 
 import java.util.List;
 
@@ -22,11 +29,27 @@ public class TrackController {
 
 
     @PostMapping("/createTrack")
-    public ResponseEntity<?> createTrack(@RequestPart("name") String name,
-                                         @RequestPart("description") String description,
-                                         @RequestPart("track_type") String trackType,
-                                         @RequestParam("routeGeometry") String routeGeometry,
-                                         @RequestPart("images") List<MultipartFile> images,
+    public ResponseEntity<?> createTrack(  @RequestPart("name")
+                                               @NotBlank(message = "Nazwa szlaku jest wymagana")
+                                               @Size(min = 3, max = 60,
+                                                       message = "Nazwa musi mieć od 3 do 60 znaków")
+                                               String name,
+
+                                           @RequestPart(value = "description", required = false)
+                                               @Size(max = 5000,
+                                                       message = "Opis może mieć maksymalnie 500 znaków")
+                                               String description,
+
+                                           @RequestPart("track_type")
+                                               @NotBlank(message = "Typ szlaku jest wymagany")
+                                               String trackType,
+
+                                           @RequestParam("routeGeometry")
+                                               @NotBlank(message = "Geometria trasy jest wymagana")
+                                               String routeGeometry,
+
+                                           @RequestPart(value = "images", required = false)
+                                               List<MultipartFile> images,
                                          HttpServletRequest request) {
 
         System.out.println("================================");
@@ -44,6 +67,7 @@ public class TrackController {
         System.out.println("username z request: " + userNick);
 
 
+
         trackService.createTrack(name,
                 description,
                 trackType,
@@ -56,16 +80,32 @@ public class TrackController {
     }
 
     @GetMapping("/getTracks")
-    public ResponseEntity<List<TrackDataDTO>> getTracks() {
-
-        System.out.println("=== GET TRACKS CONTROLLER ===");
-
-        List<TrackDataDTO> tracks = trackService.getTracks();
+    public ResponseEntity<Page<TrackDataDTO>> getTracks(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(required = false) Double latitude,
+            @RequestParam(required = false) Double longitude,
+            @RequestParam(required = false) Double radius,
+            @RequestParam(required = false) String trackType,
+            @RequestParam(required = false) Double minRating,
+            @RequestParam(required = false) String search,
+            @RequestParam(defaultValue = "newest") String sortBy
+    ) {
+        Page<TrackDataDTO> tracks = trackService.getTracks(
+                page,
+                size,
+                latitude,
+                longitude,
+                radius,
+                trackType,
+                minRating,
+                search,
+                sortBy
+        );
 
         return ResponseEntity.ok(tracks);
-
-
     }
+
 
     @GetMapping("/getTrackPreview/{id}")
     public ResponseEntity<GetTrackDTO> getTrackPreview(@PathVariable Long id) {
@@ -77,4 +117,35 @@ public class TrackController {
         return ResponseEntity.ok(track);
 
     }
+
+
+    @PutMapping("/updateTrackRating/{trackId}")
+    public ResponseEntity<?> updateTrackRating(  @PathVariable Long trackId,
+                                                  @RequestBody Integer rating,
+                                                 HttpServletRequest request){
+
+
+
+        Long userId = Long.valueOf(
+                (String) request.getAttribute("userId")
+        );
+
+
+        trackService.addRating(trackId,userId,rating);
+
+        return ResponseEntity.ok().build();
+
+    }
+
+
+    @PreAuthorize("hasRole('ADMIN')")
+    @DeleteMapping("/deleteTrack/{id}")
+    public ResponseEntity<Void> deleteTrack(@PathVariable Long id) {
+
+        trackService.deleteTrack(id);
+
+        return ResponseEntity.noContent().build();
+    }
+
+
 }

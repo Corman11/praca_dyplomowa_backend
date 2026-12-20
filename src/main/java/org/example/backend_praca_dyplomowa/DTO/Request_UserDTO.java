@@ -13,4 +13,5 @@ public class Request_UserDTO {
     String username;
     String email;
     LocalDateTime accoutCreationDate;
+    Boolean account_suspended;
 }

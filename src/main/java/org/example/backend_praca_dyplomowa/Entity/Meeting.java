@@ -35,6 +35,7 @@ public class Meeting {
     //private List<User> participants;
 
 
-
+    @Column(nullable = true)
+    private boolean trackDeletedByAdmin = false;
     // Getters and setters
 }

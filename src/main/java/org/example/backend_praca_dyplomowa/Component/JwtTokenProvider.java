@@ -1,5 +1,6 @@
 package org.example.backend_praca_dyplomowa.Component;
 
+import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
@@ -24,6 +25,9 @@ public class JwtTokenProvider {
         @Value("${app.jwt-expiration-milliseconds}")
         private long jwtExpirationDate;
 
+    @Value("${app.jwt-refresh-expiration-milliseconds}")
+    private long jwtRefreshExpirationDate;
+
         // generate JWT token
         public String generateToken(Authentication authentication){
 
@@ -42,6 +46,7 @@ public class JwtTokenProvider {
             String token = Jwts.builder()
                     .subject(username)
                     .claim("roles",roles)
+                    .claim("type", "access")//Nowo dodane pole "type" z wartością "access"
                     .issuedAt(new Date())
                     .expiration(expireDate)
                     .signWith(key())
@@ -94,13 +99,99 @@ public class JwtTokenProvider {
                 .get("email", String.class);
     }
 
-        // validate JWT token
-        public boolean validateToken(String token){
+//        // validate JWT token
+//        public boolean validateToken(String token){
+//            Jwts.parser()
+//                    .verifyWith((SecretKey) key())
+//                    .build()
+//                    .parse(token);
+//            return true;
+//
+//        }Stare
+
+
+
+    public boolean validateToken(String token) {
+        try {
             Jwts.parser()
                     .verifyWith((SecretKey) key())
                     .build()
-                    .parse(token);
+                    .parseSignedClaims(token);
             return true;
-
+        } catch (JwtException | IllegalArgumentException e) {
+            return false;
         }
+    }
+
+    public String generateAccessToken(String username, List<String> roles) {
+        Date currentDate = new Date();
+        Date expireDate = new Date(currentDate.getTime() + jwtExpirationDate);
+
+        return Jwts.builder()
+                .subject(username)
+                .claim("roles", roles)
+                .claim("type", "access")
+                .issuedAt(currentDate)
+                .expiration(expireDate)
+                .signWith(key())
+                .compact();
+    }
+
+
+
+
+        //Refresh TOKEN
+        public String generateRefreshToken(String username) {
+
+            Date currentDate = new Date();
+
+            Date expireDate = new Date(
+                    currentDate.getTime() + jwtRefreshExpirationDate
+            );
+
+            return Jwts.builder()
+                    .subject(username)
+                    .claim("type", "refresh")
+                    .issuedAt(currentDate)
+                    .expiration(expireDate)
+                    .signWith(key())
+                    .compact();
+        }
+
+
+    public boolean isRefreshToken(String token) {
+        try {
+            String type = Jwts.parser()
+                    .verifyWith((SecretKey) key())
+                    .build()
+                    .parseSignedClaims(token)
+                    .getPayload()
+                    .get("type", String.class);
+
+            return "refresh".equals(type);
+
+        } catch (JwtException | IllegalArgumentException e) {
+            return false;
+        }
+    }
+
+    public boolean isAccessToken(String token) {
+        try {
+            String type = Jwts.parser()
+                    .verifyWith((SecretKey) key())
+                    .build()
+                    .parseSignedClaims(token)
+                    .getPayload()
+                    .get("type", String.class);
+
+            return "access".equals(type);
+
+        } catch (JwtException | IllegalArgumentException e) {
+            return false;
+        }
+    }
+
+
+
+
     }

@@ -29,9 +29,13 @@ public class Track {
 
     private String description;
 
+
     private float rating = 0;
 
-    private LocalDateTime creation_date = LocalDateTime.now();
+    private Integer ratingCount = 0;
+
+    @Column(name = "creation_date")
+    private LocalDateTime creationDate = LocalDateTime.now();
 
     private String track_type;
 
@@ -52,5 +56,12 @@ public class Track {
     @Lob
     @Column(columnDefinition = "TEXT")
     private String coordinatesRoute;
+
+
+    @OneToMany(mappedBy = "track")
+    private List<TrackRating> ratings = new ArrayList<>();
+
+    @Column(nullable = true)
+    private Boolean content_approved_by_admin = null;
 
 }

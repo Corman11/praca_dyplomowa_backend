@@ -6,6 +6,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Setter
 @Getter
@@ -24,4 +25,6 @@ public class GetTrackDTO {
     private String coordinates;
 
     //private List<TrackImageDTO> images;
+    private List<TrackImageDTO> images;
+    private Boolean contentApprovedByAdmin;
 }

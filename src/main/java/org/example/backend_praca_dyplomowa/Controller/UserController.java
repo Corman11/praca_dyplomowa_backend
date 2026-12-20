@@ -2,6 +2,7 @@ package org.example.backend_praca_dyplomowa.Controller;
 
 import jakarta.servlet.http.HttpServletRequest;
 import org.example.backend_praca_dyplomowa.Component.FilterJWTAuthentication;
+import org.example.backend_praca_dyplomowa.DTO.Admin.AdminMessageDTO;
 import org.example.backend_praca_dyplomowa.DTO.InvitationDTO;
 import org.example.backend_praca_dyplomowa.DTO.MeetingViev_DTO;
 import org.example.backend_praca_dyplomowa.DTO.Request_User_meetingDTO;
@@ -91,6 +92,23 @@ public class UserController {
 
 
         return ResponseEntity.ok(usersDataForUser);
+
+    }
+
+    @GetMapping("/getAdminMessages")
+    public ResponseEntity<List<AdminMessageDTO>> getAdminMessages(HttpServletRequest request){
+
+        List<AdminMessageDTO> adminMessages = userService.getAdminMessages()
+                .stream()
+                .map(message -> new AdminMessageDTO(
+                        message.getTitle(),
+                        message.getMessage(),
+                        message.getDateTime()
+                ))
+                .toList();
+
+
+        return ResponseEntity.ok(adminMessages);
 
     }
 

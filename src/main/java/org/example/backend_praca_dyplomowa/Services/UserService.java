@@ -2,15 +2,15 @@ package org.example.backend_praca_dyplomowa.Services;
 
 
 import org.example.backend_praca_dyplomowa.DTO.InvitationDTO;
-import org.example.backend_praca_dyplomowa.Entity.Meeting;
-import org.example.backend_praca_dyplomowa.Entity.MeetingParticipant;
-import org.example.backend_praca_dyplomowa.Entity.User;
-import org.example.backend_praca_dyplomowa.Entity.User_Invitation_Status;
+import org.example.backend_praca_dyplomowa.Entity.*;
+import org.example.backend_praca_dyplomowa.Repositories.AdminMessageRepository;
 import org.example.backend_praca_dyplomowa.Repositories.MeetingParticipantRepository;
 import org.example.backend_praca_dyplomowa.Repositories.MeetingRepository;
 import org.example.backend_praca_dyplomowa.Repositories.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
@@ -28,19 +28,12 @@ public class UserService {
     @Autowired
     MeetingParticipantRepository meetingParticipantRepository;
 
+    @Autowired
+    AdminMessageRepository adminMessageRepository;
 
-    public List<InvitationDTO> meetingImInvitedTo(Long Id){
-//        List<Meeting> meetings = meetingRepository.findAll();
-//
-//
-//        return  meetings.stream()
-//                .filter(meeting -> meeting.getParticipants().contains(userRepository.findById(Id).orElse(null)))
-//                .toList();
-
-
-//        return meetingRepository.findByParticipants_User_Id(Id);
-
-        return meetingParticipantRepository.findByUser_Id(Id)
+    @Transactional(readOnly = true)
+    public List<InvitationDTO> meetingImInvitedTo(Long id) {
+        return meetingParticipantRepository.findByUser_Id(id)
                 .stream()
                 .map(participant -> new InvitationDTO(
                         participant.getId(),
@@ -52,7 +45,6 @@ public class UserService {
                                 : "Brak przypisanego szlaku"
                 ))
                 .toList();
-
     }
 
 
@@ -60,6 +52,12 @@ public class UserService {
         return userRepository.findAllByIdNot(id);
     }
 
+
+    public List<AdminMessage> getAdminMessages() {
+        return adminMessageRepository.findAll(
+                Sort.by(Sort.Direction.DESC, "dateTime")
+        );
+    }
     //Decline ivitation
 
     //

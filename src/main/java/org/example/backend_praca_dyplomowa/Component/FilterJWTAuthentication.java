@@ -30,6 +30,13 @@ public class FilterJWTAuthentication extends OncePerRequestFilter {
         this.userDetailsService = userDetailsService;
     }
 
+
+    @Override
+    protected boolean shouldNotFilter(HttpServletRequest request) {
+        return request.getRequestURI().startsWith("/images/");
+    }
+
+
     @Override
     protected void doFilterInternal(HttpServletRequest request,
                                     HttpServletResponse response,
@@ -44,7 +51,8 @@ public class FilterJWTAuthentication extends OncePerRequestFilter {
         System.out.println("Token exists: " + StringUtils.hasText(token));
 
         // Validate Token
-        if(StringUtils.hasText(token) && jwtTokenProvider.validateToken(token)){
+        if(StringUtils.hasText(token) && jwtTokenProvider.validateToken(token)
+                || jwtTokenProvider.isAccessToken(token)){
             // get username from token
             String username = jwtTokenProvider.getUsername(token);
 
@@ -70,6 +78,8 @@ public class FilterJWTAuthentication extends OncePerRequestFilter {
 
         filterChain.doFilter(request, response);
     }
+
+
 
     private String getTokenFromRequest(HttpServletRequest request){
         String bearerToken = request.getHeader("Authorization");

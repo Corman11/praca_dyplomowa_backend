@@ -9,6 +9,7 @@ import org.example.backend_praca_dyplomowa.Component.JWTAuthenticationEntryPoint
 import org.example.backend_praca_dyplomowa.Entity.User;
 import org.example.backend_praca_dyplomowa.Repositories.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -52,6 +53,17 @@ public class SecurityConfig {
     }
 
     @Bean
+    public FilterRegistrationBean<FilterJWTAuthentication> jwtFilterRegistration(
+            FilterJWTAuthentication filter) {
+
+        FilterRegistrationBean<FilterJWTAuthentication> registration =
+                new FilterRegistrationBean<>(filter);
+
+        registration.setEnabled(false);
+        return registration;
+    }
+
+    @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
         http.csrf(csrf -> csrf.disable())
@@ -64,6 +76,7 @@ public class SecurityConfig {
 //                    authorize.requestMatchers(HttpMethod.PATCH, "/api/**").hasAnyRole("ADMIN", "USER");
 //                    authorize.requestMatchers(HttpMethod.GET, "/api/**").permitAll();
                     authorize.requestMatchers("/api/auth/**").permitAll();
+                    authorize.requestMatchers("/images/**").permitAll();
                     authorize.requestMatchers(HttpMethod.OPTIONS, "/**").permitAll();
                     authorize.anyRequest().authenticated();
                 }).httpBasic(Customizer.withDefaults());

@@ -11,7 +11,6 @@ import lombok.Setter;
 @Getter
 @AllArgsConstructor
 @NoArgsConstructor
-//To w sumie nieużywane jest
 public class TrackDataDTO {
 
     private Long id;
