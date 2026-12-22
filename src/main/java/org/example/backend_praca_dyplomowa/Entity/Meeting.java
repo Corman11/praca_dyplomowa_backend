@@ -22,6 +22,14 @@ public class Meeting {
     private int likes;
     private LocalDateTime dateTime;
 
+
+    //Nowe pola
+    private String description;
+
+    private Long organizerId;
+    private String organizerName;
+    ////////
+
     @OneToMany(
             mappedBy = "meeting",
             cascade = CascadeType.ALL

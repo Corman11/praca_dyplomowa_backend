@@ -5,7 +5,9 @@ import jakarta.servlet.http.HttpServletRequest;
 import lombok.NoArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import org.example.backend_praca_dyplomowa.DTO.CreateMeetingDTO;
+import org.example.backend_praca_dyplomowa.DTO.MeetingVievDetails_DTO;
 import org.example.backend_praca_dyplomowa.DTO.Request_User_meetingDTO;
+import org.example.backend_praca_dyplomowa.Entity.Meeting;
 import org.example.backend_praca_dyplomowa.Entity.User;
 import org.example.backend_praca_dyplomowa.Repositories.MeetingRepository;
 import org.example.backend_praca_dyplomowa.Services.MeetingService;
@@ -72,5 +74,15 @@ public class MeetingController {
 
         return ResponseEntity.ok().build();
 
+    }
+
+
+    @GetMapping("/mettingDetails/{meetingId}")
+    public ResponseEntity<MeetingVievDetails_DTO> getMeetingDetails(
+            @PathVariable Long meetingId) {
+
+        return ResponseEntity.ok(
+                meetingService.getMeetingDetailsDTO(meetingId)
+        );
     }
 }

@@ -4,5 +4,6 @@ public enum User_Invitation_Status {
     PENDING,
     ACCEPTED,
     REJECTED,
-    DROPPED
+    DROPPED,
+    MEETING_CREATOR
 }

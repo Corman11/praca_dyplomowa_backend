@@ -2,7 +2,7 @@ TO DO Werjsa ostateczna aplikacji
 
 Trzeba zrobic:
 
--DOdac paginację w tworzeniu spotkania, list w panelu administratora
+
 
 
 - - Dodać podgląd spotkania - Aktualne - SKOŃCZYĆ W NIEDZIELĘ
@@ -29,8 +29,12 @@ Się zrobi w trakcie pisania pracy inżynierskiej:
 
 - Dodac okno moje szlaki
 
+-DOdac paginację w tworzeniu spotkania, list w panelu administratora
+
 
 - dodac regex do rejestracji - DONE
+
+
 
 
 

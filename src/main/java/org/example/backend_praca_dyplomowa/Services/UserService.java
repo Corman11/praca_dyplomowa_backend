@@ -42,7 +42,8 @@ public class UserService {
                         participant.getStatus(),
                         participant.getMeeting().getTrack() != null
                                 ? participant.getMeeting().getTrack().getName()
-                                : "Brak przypisanego szlaku"
+                                : "Brak przypisanego szlaku",
+                        participant.getMeeting().getId()
                 ))
                 .toList();
     }
