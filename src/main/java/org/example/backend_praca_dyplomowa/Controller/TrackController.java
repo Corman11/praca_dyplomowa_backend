@@ -63,20 +63,26 @@ public class TrackController {
 
         String userNick = (String) request.getAttribute("username");
 
+        Long userId = Long.valueOf(
+                (String) request.getAttribute("userId")
+        );
+
 
         System.out.println("username z request: " + userNick);
 
 
 
-        trackService.createTrack(name,
+        var createdTrack = trackService.createTrack(
+                name,
                 description,
                 trackType,
                 routeGeometry,
                 images,
-                userNick);
+                userNick,
+                userId
+        );
 
-
-        return ResponseEntity.ok().build();
+        return ResponseEntity.ok(createdTrack);
     }
 
     @GetMapping("/getTracks")
@@ -100,11 +106,49 @@ public class TrackController {
                 trackType,
                 minRating,
                 search,
-                sortBy
+                sortBy,
+                null
         );
 
         return ResponseEntity.ok(tracks);
     }
+
+
+    @GetMapping("/getMyTracks")
+    public ResponseEntity<Page<TrackDataDTO>> getMyTracks(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(required = false) Double latitude,
+            @RequestParam(required = false) Double longitude,
+            @RequestParam(required = false) Double radius,
+            @RequestParam(required = false) String trackType,
+            @RequestParam(required = false) Double minRating,
+            @RequestParam(required = false) String search,
+            @RequestParam(defaultValue = "newest") String sortBy,
+            HttpServletRequest request
+    ) {
+
+        Long userId = Long.valueOf(
+                (String) request.getAttribute("userId")
+        );
+
+
+        Page<TrackDataDTO> tracks = trackService.getTracks(
+                page,
+                size,
+                latitude,
+                longitude,
+                radius,
+                trackType,
+                minRating,
+                search,
+                sortBy,
+                userId
+        );
+
+        return ResponseEntity.ok(tracks);
+    }
+
 
 
     @GetMapping("/getTrackPreview/{id}")

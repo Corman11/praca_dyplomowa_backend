@@ -77,6 +77,40 @@ public class MeetingController {
     }
 
 
+    @PutMapping("/cancel/{meetingId}")
+    public ResponseEntity<?> cancelMeeting(@PathVariable Long meetingId,  HttpServletRequest request){
+
+        Long userId = Long.valueOf(
+                (String) request.getAttribute("userId")
+        );
+
+
+
+        System.out.println("=== cancel meeting ===");
+        System.out.println("meeting ID: " + meetingId);
+
+        meetingService.cancelMeeting(meetingId, userId);
+
+        return ResponseEntity.ok().build();
+
+    }
+
+
+    @PutMapping("/drop/{invitationId}")
+    public ResponseEntity<?> dropInvitation(
+            @PathVariable Long invitationId,
+            HttpServletRequest request) {
+
+        Long userId = Long.valueOf(
+                (String) request.getAttribute("userId")
+        );
+
+        meetingService.drop_Invitation(invitationId, userId);
+
+        return ResponseEntity.ok().build();
+    }
+
+
     @GetMapping("/mettingDetails/{meetingId}")
     public ResponseEntity<MeetingVievDetails_DTO> getMeetingDetails(
             @PathVariable Long meetingId) {

@@ -27,6 +27,9 @@ public class Track {
 
     private String creatorNickname;
 
+    private Long creatorId;
+
+
     private String description;
 
 

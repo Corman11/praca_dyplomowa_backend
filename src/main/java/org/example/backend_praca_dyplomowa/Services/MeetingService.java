@@ -86,20 +86,21 @@ public class MeetingService {
 
             participant.setMeeting(meeting);
             participant.setUser(user);
-            if (user.getId().equals(organizerId)) {
-                participant.setStatus(User_Invitation_Status.MEETING_CREATOR);
-            }else {
+
                 participant.setStatus(User_Invitation_Status.PENDING);
-            }
+
             meetingParticipantRepository.save(participant);
         }
-        MeetingParticipant participant = new MeetingParticipant();
+        MeetingParticipant participant_creator = new MeetingParticipant();
 
-        participant.setMeeting(meeting);
-        participant.setUser(userRepository.findById(organizerId)
+        participant_creator.setMeeting(meeting);
+        participant_creator.setUser(userRepository.findById(organizerId)
                 .orElseThrow(() ->
                         new RuntimeException("Nie znaleziono organizatora")));
-        participant.setStatus(User_Invitation_Status.MEETING_CREATOR);
+        participant_creator.setStatus(User_Invitation_Status.MEETING_CREATOR);
+
+        meetingParticipantRepository.save(participant_creator);
+
 
 
     }
@@ -109,6 +110,9 @@ public class MeetingService {
                 meetingParticipantRepository.findById(invitation_id)
                         .orElseThrow(() ->
                                 new RuntimeException("Nie znaleziono zaproszenia"));
+
+        meetingParticipant.setStatus(User_Invitation_Status.REJECTED);
+
 
 
         meetingParticipantRepository.save(meetingParticipant);
@@ -128,6 +132,55 @@ public class MeetingService {
         meetingParticipant.setStatus(User_Invitation_Status.ACCEPTED);
 
         meetingParticipantRepository.save(meetingParticipant);
+    }
+
+    @Transactional
+    public void drop_Invitation(Long invitationId, Long userId) {
+
+        MeetingParticipant participant =
+                meetingParticipantRepository.findById(invitationId)
+                        .orElseThrow(() ->
+                                new RuntimeException("Nie znaleziono zaproszenia"));
+
+        if (!participant.getUser().getId().equals(userId)) {
+            throw new RuntimeException(
+                    "Nie możesz zrezygnować z cudzego spotkania");
+        }
+
+        if (participant.getStatus() != User_Invitation_Status.ACCEPTED) {
+            throw new RuntimeException(
+                    "Możesz zrezygnować tylko z zaakceptowanego spotkania");
+        }
+
+        participant.setStatus(User_Invitation_Status.DROPPED);
+
+        meetingParticipantRepository.save(participant);
+    }
+
+    @Transactional
+    public void cancelMeeting(Long meetingId, Long userId) {
+
+        Meeting meeting = meetingRepository.findById(meetingId)
+                .orElseThrow(() ->
+                        new RuntimeException("Nie znaleziono spotkania"));
+
+        if (!meeting.getOrganizerId().equals(userId)) {
+            throw new RuntimeException(
+                    "Tylko organizator może anulować spotkanie");
+        }
+
+        List<MeetingParticipant> participants = meeting.getParticipants();
+
+        for (MeetingParticipant participant : participants) {
+
+            participant.setStatus(User_Invitation_Status.CANCELLED);
+
+            meetingParticipantRepository.save(participant);
+        }
+
+        meeting.setMeetingCancelled(true);
+
+        meetingRepository.save(meeting);
     }
 
 
@@ -150,7 +203,8 @@ public class MeetingService {
                 participants,
                 meeting.getDescription(),
                 meeting.getOrganizerId(),
-                meeting.getOrganizerName());
+                meeting.getOrganizerName(),
+                meeting.getTrack() != null ? meeting.getTrack().getId() : null);
     }
 
 

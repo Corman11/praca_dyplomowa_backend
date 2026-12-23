@@ -159,7 +159,8 @@ public class TrackService {
             String trackType,
             Double minRating,
             String search,
-            String sortBy
+            String sortBy,
+            Long creatorId
     ) {
         if (page < 0 || size <= 0 || size > 100) {
             throw new IllegalArgumentException(
@@ -203,9 +204,13 @@ public class TrackService {
         }
 
         // Pobieramy szlaki
+
         List<Track> matchingTracks = trackRepository.findAll()
                 .stream()
-
+                .filter(track ->
+                        creatorId == null ||
+                                track.getCreatorId().equals(creatorId)
+                )
                 // FILTR TYPU
                 .filter(track ->
                         trackType == null ||
@@ -423,13 +428,14 @@ public class TrackService {
         }
     }
 
-    public void createTrack(
+    public Track createTrack(
             String name,
             String description,
             String trackType,
             String coordinates,
             List<MultipartFile> images,
-            String userNickname
+            String userNickname,
+            Long creatorId
     ) {
 
         Track track = new Track();
@@ -443,6 +449,7 @@ public class TrackService {
         track.setTrack_type(trackType);
         track.setCoordinatesRoute(coordinates);
         track.setRating(0);
+        track.setCreatorId(creatorId);
 
 
 
@@ -507,6 +514,9 @@ public class TrackService {
                     e
             );
         }
+
+
+    return savedTrack;
     }
 
     public void addRating(Long trackId, Long userId, Integer rating) {

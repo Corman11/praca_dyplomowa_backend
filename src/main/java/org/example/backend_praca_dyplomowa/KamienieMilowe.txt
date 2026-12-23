@@ -5,7 +5,6 @@ Trzeba zrobic:
 
 
 
-- - Dodać podgląd spotkania - Aktualne - SKOŃCZYĆ W NIEDZIELĘ
 
 
 
@@ -19,6 +18,12 @@ DONE:
 
 - Dodac filtry do przeglądania szlaków - DONE DONE DONE
 
+- - Dodać podgląd spotkania - Aktualne - SKOŃCZYĆ W NIEDZIELĘ - DONE ODNE
+
+
+
+- Opdjonalne Dodac stany podczas jazdy szlaku -> Wykrywanie na podstawie lokalizacji czy użytkownik skończył i czy jest
+w punkcie startowym - Done
 
 
 
@@ -41,8 +46,5 @@ Się zrobi w trakcie pisania pracy inżynierskiej:
 Opcjonalne:
 
 - Opcjonallni e- waliadacja poprzez email
-
-- Opdjonalne Dodac stany podczas jazdy szlaku -> Wykrywanie na podstawie lokalizacji czy użytkownik skończył i czy jest
-w punkcie startowym
 
 - Opcjonalnie - Podzial szlaków na publiczne i prywatne

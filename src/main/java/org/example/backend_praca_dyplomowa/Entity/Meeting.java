@@ -42,6 +42,8 @@ public class Meeting {
     private Track track;
     //private List<User> participants;
 
+    @Column(name = "meeting_cancelled", nullable = false)
+    private boolean meetingCancelled = false;
 
     @Column(nullable = true)
     private boolean trackDeletedByAdmin = false;

@@ -14,8 +14,12 @@ public class MeetingVievDetails_DTO {
 
     private List<MeetingParticipantDTO> participants;
 
+
+
     private String description;
 
     private Long organizerId;
     private String organizerName;
+
+    private Long trackId;
 }
