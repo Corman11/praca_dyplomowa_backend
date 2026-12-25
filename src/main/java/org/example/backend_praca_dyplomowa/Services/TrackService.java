@@ -7,6 +7,7 @@ import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import org.example.backend_praca_dyplomowa.DTO.*;
+import org.example.backend_praca_dyplomowa.DTO.TrackDTOs.GetTrackCommentsDTO;
 import org.example.backend_praca_dyplomowa.Entity.*;
 import org.example.backend_praca_dyplomowa.Repositories.*;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -37,6 +38,7 @@ public class TrackService {
 
     @Autowired
     MeetingRepository meetingRepository;
+
 
     private final TrackImageRepository trackImageRepository;
 
@@ -81,7 +83,8 @@ public class TrackService {
                 track.getName(),
                 track.getCreatorNickname(),
                 track.getDescription(),
-                track.getTrack_type()
+                track.getTrack_type(),
+                track.getRating()
         );
     }
 
@@ -367,6 +370,28 @@ public class TrackService {
                 .toList();
     }
 
+    public List<TrackDataAdminDTO> getTracksAdminALL() {
+        List<Track> tracks = trackRepository.findAll();
+
+        return tracks.stream()
+                .map(track -> new TrackDataAdminDTO(
+                        track.getId(),
+                        track.getName(),
+                        track.getCreatorNickname(),
+                        track.getDescription(),
+                        track.getTrack_type(),
+                        track.getContent_approved_by_admin(),
+                        track.getImages().stream()
+                                .map(image -> new TrackImageDTO(
+                                        image.getId(),
+                                        image.getFileName(),
+                                        "/images/tracks/" + track.getId() + "/" + image.getFileName()
+                                ))
+                                .toList()
+                ))
+                .toList();
+    }
+
 
 
     private void validateTrackType(String trackType) {
@@ -519,7 +544,7 @@ public class TrackService {
     return savedTrack;
     }
 
-    public void addRating(Long trackId, Long userId, Integer rating) {
+    public void addRating(Long trackId, Long userId, Integer rating, String comment) {
 
         if (rating == null || rating < 1 || rating > 5) {
             throw new IllegalArgumentException("Ocena musi być od 1 do 5");
@@ -538,6 +563,8 @@ public class TrackService {
         trackRating.setTrack(track);
         trackRating.setUser(user);
         trackRating.setRating(rating);
+        trackRating.setComment(comment);
+        trackRating.setCreatedAt(LocalDateTime.now());
 
         trackRatingRepository.save(trackRating);
 
@@ -625,6 +652,37 @@ public class TrackService {
             );
         }
     }
+
+
+
+    public List<GetTrackCommentsDTO> getCommentsOfTrack(Long trackId) {
+        Track track = trackRepository.findById(trackId)
+                .orElseThrow(() -> new IllegalArgumentException("Nie znaleziono szlaku"));
+
+        return track.getRatings().stream()
+                .filter(rating -> rating.getComment() != null
+                        && !rating.getComment().isBlank())
+                .sorted(Comparator.comparing(
+                        rating -> rating.getCreatedAt(),
+                        Comparator.nullsLast(Comparator.reverseOrder())
+                ))
+                .map(rating -> new GetTrackCommentsDTO(
+                        rating.getUser().getUsername(),
+                        rating.getComment(),
+                        rating.getCreatedAt(),
+                        rating.getRating()
+                ))
+                .toList();
+    }
+
+
+
+
+
+
+
+
+
 
 
     @AllArgsConstructor

@@ -4,6 +4,7 @@ import lombok.AllArgsConstructor;
 import org.example.backend_praca_dyplomowa.Component.JwtTokenProvider;
 import org.example.backend_praca_dyplomowa.DTO.*;
 import org.example.backend_praca_dyplomowa.DTO.Admin.AdminMessageDTO;
+import org.example.backend_praca_dyplomowa.DTO.Admin.getAllCommentsAdminDTO;
 import org.example.backend_praca_dyplomowa.DTO.Token.AuthResponseDTO;
 import org.example.backend_praca_dyplomowa.DTO.Token.RefreshTokenRequest;
 import org.example.backend_praca_dyplomowa.Entity.User;
@@ -82,6 +83,19 @@ public class AuthController {
         System.out.println("=== GET TRACKS CONTROLLER ===");
 
         List<TrackDataAdminDTO> tracks = trackService.getTracksAdmin();
+
+        return ResponseEntity.ok(tracks);
+
+
+    }
+
+    @PreAuthorize("hasRole('ADMIN')")
+    @GetMapping("/getTracksALL")
+    public ResponseEntity<List<TrackDataAdminDTO>> getTracksAdminALL() {
+
+        System.out.println("=== GET TRACKS CONTROLLER ===");
+
+        List<TrackDataAdminDTO> tracks = trackService.getTracksAdminALL();
 
         return ResponseEntity.ok(tracks);
 
@@ -171,6 +185,21 @@ public class AuthController {
     @PostMapping("/publishMessage")
     public ResponseEntity<?> publishAdminMessage(@RequestBody AdminMessageDTO adminMessageDTO) {
         authService.publishAdminMessage(adminMessageDTO);
+        return ResponseEntity.ok().build();
+    }
+
+
+    @PreAuthorize("hasRole('ADMIN')")
+    @GetMapping("/getAllComments")
+    public ResponseEntity<List<getAllCommentsAdminDTO>> getAllComments() {
+
+        return ResponseEntity.ok(authService.getAllComments());
+    }
+
+    @PreAuthorize("hasRole('ADMIN')")
+    @PutMapping("/deleteComment/{commentId}")
+    public ResponseEntity<?> deleteComment(@PathVariable Long commentId) {
+        authService.deleteComment(commentId);
         return ResponseEntity.ok().build();
     }
 //

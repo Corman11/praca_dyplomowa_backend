@@ -98,7 +98,7 @@ public class SecurityConfig {
     public CorsConfigurationSource corsConfigurationSource() {
         return request -> {
             var cors = new org.springframework.web.cors.CorsConfiguration();
-            cors.setAllowedOrigins(java.util.List.of("http://localhost:3000", "https://initiatives-mall-audio-vintage.trycloudflare.com"));
+            cors.setAllowedOrigins(java.util.List.of("http://localhost:3000", "https://discrimination-intelligence-competition-restrict.trycloudflare.com"));
             cors.setAllowedMethods(java.util.List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
             cors.setAllowedHeaders(java.util.List.of("*"));
             cors.setAllowCredentials(true);

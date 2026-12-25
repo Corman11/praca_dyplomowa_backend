@@ -8,6 +8,7 @@ import org.example.backend_praca_dyplomowa.Repositories.MeetingParticipantReposi
 import org.example.backend_praca_dyplomowa.Repositories.MeetingRepository;
 import org.example.backend_praca_dyplomowa.Repositories.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -53,11 +54,14 @@ public class UserService {
         return userRepository.findAllByIdNot(id);
     }
 
-
     public List<AdminMessage> getAdminMessages() {
         return adminMessageRepository.findAll(
-                Sort.by(Sort.Direction.DESC, "dateTime")
-        );
+                PageRequest.of(
+                        0,
+                        5,
+                        Sort.by(Sort.Direction.DESC, "dateTime")
+                )
+        ).getContent();
     }
     //Decline ivitation
 

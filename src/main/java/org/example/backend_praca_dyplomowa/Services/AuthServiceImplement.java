@@ -3,15 +3,18 @@ package org.example.backend_praca_dyplomowa.Services;
 import lombok.AllArgsConstructor;
 import org.example.backend_praca_dyplomowa.Component.JwtTokenProvider;
 import org.example.backend_praca_dyplomowa.DTO.Admin.AdminMessageDTO;
+import org.example.backend_praca_dyplomowa.DTO.Admin.getAllCommentsAdminDTO;
 import org.example.backend_praca_dyplomowa.DTO.LoginDTO;
 import org.example.backend_praca_dyplomowa.DTO.RegisterDTO;
 import org.example.backend_praca_dyplomowa.DTO.Request_UserDTO;
 import org.example.backend_praca_dyplomowa.DTO.Token.AuthResponseDTO;
 import org.example.backend_praca_dyplomowa.Entity.AdminMessage;
 import org.example.backend_praca_dyplomowa.Entity.Role;
+import org.example.backend_praca_dyplomowa.Entity.TrackRating;
 import org.example.backend_praca_dyplomowa.Entity.User;
 import org.example.backend_praca_dyplomowa.Repositories.AdminMessageRepository;
 import org.example.backend_praca_dyplomowa.Repositories.RoleRepository;
+import org.example.backend_praca_dyplomowa.Repositories.TrackRatingRepository;
 import org.example.backend_praca_dyplomowa.Repositories.UserRepository;
 import org.hibernate.annotations.NotFound;
 import org.springframework.http.HttpStatus;
@@ -35,6 +38,7 @@ public class AuthServiceImplement implements AuthService {
 
     private final UserRepository userRepository;
     private final RoleRepository roleRepository;
+    private final TrackRatingRepository trackRatingRepository;
     private final AdminMessageRepository adminMessageRepository;
 
     private AuthenticationManager authenticationManager;
@@ -220,8 +224,43 @@ public class AuthServiceImplement implements AuthService {
 
     }
 
+    public List<getAllCommentsAdminDTO> getAllComments() {
 
+
+        List<getAllCommentsAdminDTO> comments = trackRatingRepository.findAll()
+                .stream().
+                filter(trackRating ->
+                        trackRating.getComment() != null && !trackRating.getComment().isEmpty()
+                )
+                .map(trackRating -> new getAllCommentsAdminDTO(
+                        trackRating.getUser().getId(),
+                        trackRating.getTrack().getId(),
+                        trackRating.getUser().getUsername(),
+                        trackRating.getTrack().getName(),
+                        trackRating.getId(),
+                        trackRating.getComment(),
+                        trackRating.getCreatedAt()
+                ))
+                .toList();
+
+        return comments;
     }
+
+    public void deleteComment(long commentId) {
+        TrackRating trackRating = trackRatingRepository.findById(commentId)
+                .orElseThrow(() -> new RuntimeException("Comment not found"));
+
+        trackRating.setComment(null);
+
+        trackRatingRepository.save(trackRating);
+    }
+
+
+
+}
+
+
+
 
 
 

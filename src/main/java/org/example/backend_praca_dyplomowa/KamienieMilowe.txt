@@ -3,7 +3,7 @@ TO DO Werjsa ostateczna aplikacji
 Trzeba zrobic:
 
 
-
+- zabezpiecznie w formularu towrznia spotkania
 
 
 

@@ -3,11 +3,16 @@ package org.example.backend_praca_dyplomowa.Entity;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
 
+
+@NoArgsConstructor
+@AllArgsConstructor
 @Entity
 @Getter
 @Setter
@@ -30,4 +35,7 @@ public class TrackRating {
     private User user;
 
     private LocalDateTime createdAt;
+
+    @Column(length = 150)
+    private String comment;
 }

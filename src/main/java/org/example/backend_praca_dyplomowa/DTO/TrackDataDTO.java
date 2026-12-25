@@ -22,4 +22,6 @@ public class TrackDataDTO {
     private String description;
 
     private String track_type;
+
+    private float rating;
 }

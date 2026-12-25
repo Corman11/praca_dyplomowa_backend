@@ -201,6 +201,7 @@ public class MeetingService {
 
         return new MeetingVievDetails_DTO(
                 participants,
+                meeting.getDateTime(),
                 meeting.getDescription(),
                 meeting.getOrganizerId(),
                 meeting.getOrganizerName(),

@@ -4,6 +4,8 @@ import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.example.backend_praca_dyplomowa.DTO.CreateMeetingDTO;
 import org.example.backend_praca_dyplomowa.DTO.GetTrackDTO;
+import org.example.backend_praca_dyplomowa.DTO.TrackDTOs.GetTrackCommentsDTO;
+import org.example.backend_praca_dyplomowa.DTO.TrackDTOs.TrackRatingDTO;
 import org.example.backend_praca_dyplomowa.DTO.TrackDataDTO;
 import org.example.backend_praca_dyplomowa.Services.TrackService;
 import org.springframework.data.domain.Page;
@@ -164,22 +166,39 @@ public class TrackController {
 
 
     @PutMapping("/updateTrackRating/{trackId}")
-    public ResponseEntity<?> updateTrackRating(  @PathVariable Long trackId,
-                                                  @RequestBody Integer rating,
-                                                 HttpServletRequest request){
-
-
+    public ResponseEntity<?> updateTrackRating(
+            @PathVariable Long trackId,
+            @Valid @RequestBody TrackRatingDTO dto,
+            HttpServletRequest request) {
 
         Long userId = Long.valueOf(
                 (String) request.getAttribute("userId")
         );
 
-
-        trackService.addRating(trackId,userId,rating);
+        trackService.addRating(
+                trackId,
+                userId,
+                dto.getRating(),
+                dto.getComment()
+        );
 
         return ResponseEntity.ok().build();
-
     }
+
+
+
+
+    @GetMapping("/getComments/{trackId}")
+    public ResponseEntity<List<GetTrackCommentsDTO>> getComments(@PathVariable Long trackId) {
+
+        List<GetTrackCommentsDTO> comments = trackService.getCommentsOfTrack(trackId);
+
+        return ResponseEntity.ok(comments);
+    }
+
+
+
+
 
 
     @PreAuthorize("hasRole('ADMIN')")

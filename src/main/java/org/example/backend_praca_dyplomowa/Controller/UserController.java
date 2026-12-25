@@ -86,7 +86,7 @@ public class UserController {
         List<Request_User_meetingDTO> usersDataForUser = users.stream()
                 .map(user -> new Request_User_meetingDTO(
                         user.getId(),
-                        user.getName(),
+                        user.getUsername(),
                         user.getEmail()
                 )).toList();
 

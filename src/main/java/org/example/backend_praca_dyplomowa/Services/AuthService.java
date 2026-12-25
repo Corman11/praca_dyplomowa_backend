@@ -1,6 +1,7 @@
 package org.example.backend_praca_dyplomowa.Services;
 
 import org.example.backend_praca_dyplomowa.DTO.Admin.AdminMessageDTO;
+import org.example.backend_praca_dyplomowa.DTO.Admin.getAllCommentsAdminDTO;
 import org.example.backend_praca_dyplomowa.DTO.LoginDTO;
 import org.example.backend_praca_dyplomowa.DTO.Token.AuthResponseDTO;
 import org.example.backend_praca_dyplomowa.DTO.RegisterDTO;
@@ -25,4 +26,7 @@ public interface AuthService {
     String updateUserRole(long id, String new_role);
 
     void publishAdminMessage(AdminMessageDTO adminMessageDTO);
+
+    List<getAllCommentsAdminDTO> getAllComments();
+    void deleteComment(long commentId);
 }
