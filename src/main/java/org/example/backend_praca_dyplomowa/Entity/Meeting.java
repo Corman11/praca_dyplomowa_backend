@@ -1,6 +1,10 @@
 package org.example.backend_praca_dyplomowa.Entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.FutureOrPresent;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
 import org.example.backend_praca_dyplomowa.DTO.Request_User_meetingDTO;
@@ -18,12 +22,17 @@ public class Meeting {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "nazwa wymagana")
+    @Size(max = 60)
     private String name;
     private int likes;
+
+    @NotNull
     private LocalDateTime dateTime;
 
 
     //Nowe pola
+    @Size(max = 200)
     private String description;
 
     private Long organizerId;
@@ -44,6 +53,10 @@ public class Meeting {
 
     @Column(name = "meeting_cancelled", nullable = false)
     private boolean meetingCancelled = false;
+
+    @Column(name = "meeting_finished", nullable = false)
+    private boolean meetingFinished = false;
+
 
     @Column(nullable = true)
     private boolean trackDeletedByAdmin = false;

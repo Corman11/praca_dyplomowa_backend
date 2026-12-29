@@ -23,4 +23,6 @@ public class MeetingVievDetails_DTO {
     private String organizerName;
 
     private Long trackId;
+
+    private Boolean isFinished;
 }

@@ -2,14 +2,31 @@ TO DO Werjsa ostateczna aplikacji
 
 Trzeba zrobic:
 
+- To wszystko w poniedziałek
 
-- zabezpiecznie w formularu towrznia spotkania
 
+
+Filtrowanie zakończonych szlakow -DONE
+
+
+- Dodać wstawianie punktow pomiezdy istniejscymi punktami w szlaku - lekkie poprawki jeszcze zrobic
+
+
+
+
+
+WE WTOREK:
+WYGLĄD
 
 
 
 
 DONE:
+
+- Poprawic zapytania rest w Fornedn by obłsugiłaby odswieżanie tokenus - Tylko jeszcze panel administratora DONE DONE
+
+
+
 - Zmienić fromularz spotkania -> otwierac z podglądu szlaku a nie z głownej strony - DONE
 
 - Dodać usuwanie szlaków przez administratora - Done (Dodatkowy widok na całą baze ale to później)

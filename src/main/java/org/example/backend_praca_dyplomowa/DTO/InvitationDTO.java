@@ -21,6 +21,7 @@ public class InvitationDTO {
     private LocalDateTime dateTime;
     private User_Invitation_Status status;
     private String track_name;
+    private Boolean isFinished;
     private Long meetingID;
 
 }

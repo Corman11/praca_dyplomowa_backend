@@ -11,9 +11,11 @@ import org.example.backend_praca_dyplomowa.Repositories.MeetingParticipantReposi
 import org.example.backend_praca_dyplomowa.Repositories.MeetingRepository;
 import org.example.backend_praca_dyplomowa.Repositories.TrackRepository;
 import org.example.backend_praca_dyplomowa.Repositories.UserRepository;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -205,7 +207,26 @@ public class MeetingService {
                 meeting.getDescription(),
                 meeting.getOrganizerId(),
                 meeting.getOrganizerName(),
-                meeting.getTrack() != null ? meeting.getTrack().getId() : null);
+                meeting.getTrack() != null ? meeting.getTrack().getId() : null,
+                meeting.isMeetingFinished());
+    }
+
+
+
+
+
+    @Transactional
+    @Scheduled(fixedRate = 3600000) //every hour
+    public void markFinishedMeetings() {
+        List<Meeting> meetings = meetingRepository.findAll();
+
+
+        for (Meeting meeting : meetings) {
+            if (!meeting.isMeetingFinished() && meeting.getDateTime().isBefore(LocalDateTime.now().minusDays(1))) {
+                meeting.setMeetingFinished(true);
+                meetingRepository.save(meeting);
+            }
+        }
     }
 
 
